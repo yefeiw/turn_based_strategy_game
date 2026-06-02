@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frontline General</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <section id="startScreen" class="start-screen" aria-labelledby="startTitle">
+      <div class="start-panel">
+        <p class="kicker">Operational Command</p>
+        <h1 id="startTitle">Frontline General</h1>
+        <p class="briefing">
+          Choose a difficulty, then lead your core force through four linked modern operations.
+        </p>
+
+        <div class="difficulty-grid" id="difficultyGrid">
+          <button class="difficulty-card" data-difficulty="recruit" type="button">
+            <strong>Recruit</strong>
+            <span>More prestige, softer enemy units, longer tempo.</span>
+          </button>
+          <button class="difficulty-card active" data-difficulty="standard" type="button">
+            <strong>Standard</strong>
+            <span>Balanced campaign rules and baseline enemy strength.</span>
+          </button>
+          <button class="difficulty-card" data-difficulty="veteran" type="button">
+            <strong>Veteran</strong>
+            <span>Less prestige, tougher enemy formations, tighter turns.</span>
+          </button>
+        </div>
+
+        <button id="startCampaignButton" class="start-button" type="button">Start Campaign</button>
+        <button id="loadSavedGameButton" class="start-button secondary" type="button">Load Saved Game</button>
+      </div>
+    </section>
+
+    <main class="app-shell">
+      <section class="command-column">
+        <div class="brand-block">
+          <p class="kicker" id="scenarioKicker">Campaign 01</p>
+          <h1 id="scenarioTitle">Frontline General</h1>
+          <p class="briefing" id="scenarioBriefing">
+            Secure the crossings before enemy reserves retake the valley.
+          </p>
+        </div>
+
+        <div class="war-status">
+          <div>
+            <span class="label">Turn</span>
+            <strong id="turnValue">1 / 12</strong>
+          </div>
+          <div>
+            <span class="label">Side</span>
+            <strong id="sideValue">Coalition</strong>
+          </div>
+          <div>
+            <span class="label">Prestige</span>
+            <strong id="prestigeValue">260</strong>
+          </div>
+          <div>
+            <span class="label">Objectives</span>
+            <strong id="objectiveValue">0 / 3</strong>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Selected Unit</h2>
+            <button id="clearSelectionButton" class="icon-button" title="Clear selection" type="button">
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+          <div id="selectedUnit" class="unit-inspector muted">
+            Select a unit on the battlefield.
+          </div>
+          <div class="actions">
+            <button id="repairButton" type="button">Repair</button>
+            <button id="upgradeButton" type="button">Upgrade</button>
+            <button id="waitButton" type="button">Wait</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Requisition</h2>
+          </div>
+          <div class="shop-tabs" id="shopTabs"></div>
+          <div class="shop-grid" id="shopGrid"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Equipment Board</h2>
+          </div>
+          <div id="equipmentBoard" class="equipment-board"></div>
+        </div>
+
+        <div class="panel grow">
+          <div class="panel-header">
+            <h2>Operations Log</h2>
+          </div>
+          <ol id="logList" class="log-list"></ol>
+        </div>
+      </section>
+
+      <section class="battlefield-column">
+        <div class="topbar">
+          <div class="legend">
+            <span><i class="swatch plains"></i>Plains</span>
+            <span><i class="swatch forest"></i>Forest</span>
+            <span><i class="swatch hills"></i>Hills</span>
+            <span><i class="swatch city"></i>City</span>
+            <span><i class="swatch river"></i>River</span>
+            <span><i class="swatch friendly-city"></i>Friendly City</span>
+            <span><i class="swatch enemy-city"></i>Enemy City</span>
+            <span><i class="swatch objective"></i>Neutral Objective</span>
+            <span><i class="swatch fog"></i>Fog</span>
+          </div>
+          <div class="turn-controls">
+            <button id="newGameButton" type="button">New Battle</button>
+            <button id="saveGameButton" type="button">Save</button>
+            <button id="loadGameButton" type="button">Load</button>
+            <button id="continueButton" type="button">Continue</button>
+            <button id="endTurnButton" type="button">End Turn</button>
+          </div>
+        </div>
+        <div class="map-frame">
+          <div id="battlefield" class="battlefield-stage" aria-label="Hex battlefield"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="vendor/phaser.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
