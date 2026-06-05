@@ -80,13 +80,22 @@ button:disabled {
   max-width: 640px;
 }
 
+.campaign-grid,
 .difficulty-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
   margin: 20px 0 16px;
 }
 
+.campaign-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.difficulty-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.campaign-card,
 .difficulty-card {
   display: block;
   min-height: 132px;
@@ -94,21 +103,26 @@ button:disabled {
   text-align: left;
 }
 
+.campaign-card.active,
 .difficulty-card.active {
   border-color: var(--accent);
   background: #51472d;
 }
 
+.campaign-card strong,
+.campaign-card span,
 .difficulty-card strong,
 .difficulty-card span {
   display: block;
 }
 
+.campaign-card strong,
 .difficulty-card strong {
   margin-bottom: 8px;
   font-size: 1.05rem;
 }
 
+.campaign-card span,
 .difficulty-card span {
   color: #d4d4c8;
   font-size: 0.88rem;
@@ -449,6 +463,23 @@ h2 {
   background: #376d8f;
 }
 
+.road {
+  background: #8f825c;
+}
+
+.marsh {
+  background: #58715a;
+}
+
+.industrial {
+  background: #67616a;
+}
+
+.bridge {
+  background:
+    linear-gradient(135deg, #3d7190 0 40%, #8b7658 40% 60%, #3d7190 60% 100%);
+}
+
 .objective {
   background: var(--accent);
 }
@@ -540,6 +571,11 @@ h2 {
 }
 
 @media (max-width: 560px) {
+  .campaign-grid,
+  .difficulty-grid {
+    grid-template-columns: 1fr;
+  }
+
   .command-column {
     padding: 12px;
   }
