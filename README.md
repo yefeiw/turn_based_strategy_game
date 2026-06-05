@@ -19,6 +19,34 @@ python3 -m http.server 4173
 
 Then open `http://127.0.0.1:4173/`.
 
+## Desktop App
+
+This project can also run as a desktop executable through Electron.
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the desktop app in development:
+
+```bash
+npm start
+```
+
+Build a packaged desktop app for the current platform:
+
+```bash
+npm run dist
+```
+
+That writes platform-specific output under `dist/`, for example:
+
+- Windows: installer `.exe`
+- macOS: `.dmg`
+- Linux: `AppImage`
+
 ## Controls
 
 - Click a friendly unit to select it.
