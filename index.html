@@ -11,9 +11,20 @@
       <div class="start-panel">
         <p class="kicker">Operational Command</p>
         <h1 id="startTitle">Frontline General</h1>
-        <p class="briefing">
-          Choose a difficulty, then lead your core force through four linked modern operations.
+        <p id="startBriefing" class="briefing">
+          Choose a theater and difficulty, then lead a People’s General-style long campaign through fourteen linked modern operations.
         </p>
+
+        <div class="campaign-grid" id="campaignGrid">
+          <button class="campaign-card active" data-campaign="western" type="button">
+            <strong>Western Long Campaign</strong>
+            <span>U.S. and allied counteroffensive from Korea through Russia and Southeast Asia.</span>
+          </button>
+          <button class="campaign-card" data-campaign="eastern" type="button">
+            <strong>Eastern Long Campaign</strong>
+            <span>Eastern Alliance offensive into Russia and later Southeast Asia.</span>
+          </button>
+        </div>
 
         <div class="difficulty-grid" id="difficultyGrid">
           <button class="difficulty-card" data-difficulty="recruit" type="button">
@@ -52,7 +63,7 @@
           </div>
           <div>
             <span class="label">Side</span>
-            <strong id="sideValue">Coalition</strong>
+            <strong id="sideValue">Western Alliance</strong>
           </div>
           <div>
             <span class="label">Prestige</span>
@@ -109,9 +120,13 @@
           <div class="legend">
             <span><i class="swatch plains"></i>Plains</span>
             <span><i class="swatch forest"></i>Forest</span>
-            <span><i class="swatch hills"></i>Hills</span>
+            <span><i class="swatch hills"></i>Mountains</span>
             <span><i class="swatch city"></i>City</span>
             <span><i class="swatch river"></i>River</span>
+            <span><i class="swatch road"></i>Road</span>
+            <span><i class="swatch marsh"></i>Marsh</span>
+            <span><i class="swatch industrial"></i>Industrial</span>
+            <span><i class="swatch bridge"></i>Bridge</span>
             <span><i class="swatch friendly-city"></i>Friendly City</span>
             <span><i class="swatch enemy-city"></i>Enemy City</span>
             <span><i class="swatch objective"></i>Neutral Objective</span>
