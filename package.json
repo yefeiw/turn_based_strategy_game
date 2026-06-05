@@ -1,0 +1,49 @@
+{
+  "name": "frontline-general",
+  "version": "0.2.0",
+  "description": "Frontline General desktop wrapper",
+  "author": "Yefei Wang",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "build": {
+    "appId": "com.yefeiw.frontlinegeneral",
+    "productName": "Frontline General",
+    "files": [
+      "index.html",
+      "app.js",
+      "styles.css",
+      "vendor/**/*",
+      "assets/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "assets"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Game"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.games"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  }
+}
